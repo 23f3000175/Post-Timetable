@@ -1,0 +1,9 @@
+{
+  "name": "post-timetable",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Schedule, reschedule and publish posts to YouTube, Instagram, X and Facebook from your own computer.",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=20" }
+}

@@ -1,0 +1,42 @@
+# Never commit keys, passwords or sign-ins
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.p8
+*.mobileprovision
+signing.properties
+.env
+.env.*
+
+# Windows
+bin/
+obj/
+apps/windows/out/
+apps/windows/dist/
+.vs/
+*.user
+
+# Android
+.gradle/
+.kotlin/
+build/
+local.properties
+*.apk
+*.aab
+
+# macOS
+.DS_Store
+DerivedData/
+.build/
+xcuserdata/
+*.xcuserstate
+
+# Linux
+node_modules/
+apps/linux/runtime/
+
+# Editors and logs
+.idea/
+.vscode/
+*.log

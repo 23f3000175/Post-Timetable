@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Post Timetable</title>
+<link rel="icon" href="icon.svg">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || 'blossom'; } catch { document.documentElement.dataset.theme = 'blossom'; }</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <h1>Post Timetable</h1>
+  <nav class="seg" aria-label="Calendar">
+    <button data-view="month">Month</button>
+    <button data-view="week">Week</button>
+    <button data-view="day">Day</button>
+  </nav>
+  <nav class="tools" aria-label="More">
+    <button data-view="list"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5h10M7 10h10M7 15h10M3 5h.01M3 10h.01M3 15h.01"/></svg>List</button>
+    <button data-view="accounts"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3.2"/><path d="M3.8 17c.7-3.2 3.1-4.8 6.2-4.8s5.500 1.600 6.200 4.800"/></svg>Accounts</button>
+    <button data-view="settings"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h8M15 6h2M3 14h2M9 14h8"/><circle cx="13" cy="6" r="2"/><circle cx="7" cy="14" r="2"/></svg>Settings</button>
+  </nav>
+  <button class="new" data-act="new">New post</button>
+</header>
+<div class="page">
+  <aside class="rail" id="rail" aria-label="Next out"></aside>
+  <main id="main"></main>
+</div>
+<dialog id="editor" aria-label="Post"></dialog>
+<dialog id="late" aria-label="Late posts"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

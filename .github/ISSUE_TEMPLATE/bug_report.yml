@@ -1,0 +1,38 @@
+name: Something isn't working
+description: Report a problem with one of the apps
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Don't paste access tokens, client secrets or your timetable.json here.
+  - type: dropdown
+    id: app
+    attributes:
+      label: Which app?
+      options: [Windows, Android, macOS, Linux]
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Which platform is it about?
+      multiple: true
+      options: [YouTube, Instagram, X, Facebook, None of these]
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can someone else see it?
+      placeholder: |
+        1. Open ...
+        2. Press ...
+  - type: input
+    id: version
+    attributes:
+      label: App version and system
+      placeholder: 1.0.0 on Android 14

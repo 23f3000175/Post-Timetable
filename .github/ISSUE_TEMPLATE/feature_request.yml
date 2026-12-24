@@ -1,0 +1,20 @@
+name: Suggest something
+description: An idea for a new feature or a change
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What are you trying to do?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help?
+  - type: dropdown
+    id: app
+    attributes:
+      label: Which apps?
+      multiple: true
+      options: [All, Windows, Android, macOS, Linux]

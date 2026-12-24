@@ -1,0 +1,24 @@
+name: Linux
+on:
+  push:
+    branches: [main]
+    paths: ["apps/linux/**", ".github/workflows/linux.yml"]
+  pull_request:
+    paths: ["apps/linux/**", ".github/workflows/linux.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 20
+      - name: Start the app and ask for its state
+        working-directory: apps/linux
+        run: |
+          DATA_DIR="$RUNNER_TEMP/data" node server.js &
+          curl --fail --silent --show-error --retry 20 --retry-delay 1 --retry-connrefused -o /dev/null http://127.0.0.1:4680/api/state

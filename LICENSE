@@ -1,0 +1,10 @@
+Copyright (c) 2026 Sachin Kumar. All rights reserved.
+
+This software and its source code may not be used, copied, changed or
+distributed without written permission from the copyright holder.
+
+Third-party parts keep their own licenses:
+
+- The Barlow and Barlow Semi Condensed fonts are under the SIL Open Font
+  License 1.1. See shared/assets/fonts/OFL.txt.
+- The Gradle Wrapper in apps/android is under the Apache License 2.0.

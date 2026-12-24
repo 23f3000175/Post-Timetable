@@ -1,0 +1,88 @@
+{
+  "themes": [
+    {
+      "id": "blossom",
+      "name": "Blossom",
+      "dark": false,
+      "colors": {
+        "ink": "#2d3a35",
+        "ink2": "#5b6b64",
+        "ground": "#e6ede2",
+        "paper": "#ffffff",
+        "soft": "#f0f5ed",
+        "soft2": "#e2ebde",
+        "line": "#dce5d8",
+        "edge": "#9fb2a4",
+        "rail": "#c9dac2",
+        "railLine": "#9db594",
+        "mark": "#f6c0cc",
+        "markInk": "#3d2229",
+        "mark2": "#fde8ec",
+        "new": "#f2a9b9",
+        "go": "#35604f",
+        "goInk": "#ffffff",
+        "bad": "#b3261e",
+        "bad2": "#fbe6e3",
+        "good": "#2c7450"
+      }
+    },
+    {
+      "id": "lagoon",
+      "name": "Lagoon",
+      "dark": false,
+      "colors": {
+        "ink": "#1f3347",
+        "ink2": "#51667a",
+        "ground": "#dfebf1",
+        "paper": "#ffffff",
+        "soft": "#edf5f9",
+        "soft2": "#dbe9f0",
+        "line": "#d3e1e9",
+        "edge": "#92abbc",
+        "rail": "#b5d9e4",
+        "railLine": "#83b3c2",
+        "mark": "#ffd59b",
+        "markInk": "#402a0c",
+        "mark2": "#fff1dc",
+        "new": "#ffc27c",
+        "go": "#1f5f7a",
+        "goInk": "#ffffff",
+        "bad": "#b3261e",
+        "bad2": "#fbe6e3",
+        "good": "#1f7355"
+      }
+    },
+    {
+      "id": "night",
+      "name": "Night",
+      "dark": true,
+      "colors": {
+        "ink": "#e9efea",
+        "ink2": "#a6b5ad",
+        "ground": "#151c1a",
+        "paper": "#1f2826",
+        "soft": "#2a3532",
+        "soft2": "#35423e",
+        "line": "#33403c",
+        "edge": "#5d7068",
+        "rail": "#2b3f38",
+        "railLine": "#4b655b",
+        "mark": "#f2a9b9",
+        "markInk": "#33191f",
+        "mark2": "#4b343b",
+        "new": "#f2a9b9",
+        "go": "#a9cfba",
+        "goInk": "#15211b",
+        "bad": "#ff9d92",
+        "bad2": "#4a2b28",
+        "good": "#8fd3ab"
+      }
+    }
+  ],
+  "platforms": {
+    "youtube": "#c93c37",
+    "instagram": "#ad4a8b",
+    "facebook": "#3f6cb8",
+    "x": "#26292b"
+  }
+}
