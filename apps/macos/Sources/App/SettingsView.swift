@@ -118,7 +118,11 @@ struct SettingsView: View {
     // MARK: Deleting copies
 
     private static let presets: [(hours: Double?, label: String)] = [(nil, "Never, keep them"), (0, "Right after posting"), (1, "1 hour after posting"), (6, "6 hours after posting"), (24, "1 day after posting"), (72, "3 days after posting"), (168, "1 week after posting"), (720, "30 days after posting")]
-    private func after(_ h: Double) -> String { let n = h.truncatingRemainder(dividingBy: 24) == 0 ? h / 24 : h; return h == 0 ? "right after posting" : "\(Int(n)) \(n == h ? (n == 1 ? "hour" : "hours") : n == 1 ? "day" : "days") after posting" }
+    private func after(_ h: Double) -> String {
+        if h == 0 { return "right after posting" }
+        let days = h.truncatingRemainder(dividingBy: 24) == 0, n = Int(days ? h / 24 : h), unit = days ? "day" : "hour"
+        return "\(n) \(unit)\(n == 1 ? "" : "s") after posting"
+    }
     /// Copies that would be deleted now with this setting.
     private func spent(_ hours: Double) -> [MediaItem] { Rules.mediaDoneAt(model.db).filter { Double($0.value) + hours * Double(Clock.hour) <= Double(Clock.now()) }.compactMap { model.db.media[$0.key] } }
     private func weigh(_ m: [MediaItem]) -> String { Words.size(m.reduce(0) { $0 + $1.size }) }
@@ -131,14 +135,25 @@ struct SettingsView: View {
         model.set(hours.map { "Saved. Copies are deleted \(after($0))." } ?? "Saved. Files are kept.") { $0.deleteAfterHours = hours }
     }
 
+    private var isPreset: Bool { Self.presets.contains { $0.hours == settings.deleteAfterHours } }
+    /// -1 stands for an own time and -2 for never.
+    private func choose(_ v: Double) {
+        if v >= 0 { return save(v) }
+        if v == -2 { return save(nil) }
+        custom = true
+        if let now = settings.deleteAfterHours, !isPreset { unit = now.truncatingRemainder(dividingBy: 24) == 0 ? 24 : 1; amount = Int(now / unit) }
+    }
+
     private var deleting: some View {
-        let now = settings.deleteAfterHours, preset = Self.presets.contains { $0.hours == now }, own = custom || !preset
+        let now = settings.deleteAfterHours, own = custom || !isPreset
         let kept = model.db.media.values.filter { $0.gone == 0 && $0.path == nil }, spent = spent(0)
+        let used: String = "*\(weigh(Array(kept)))* used by " + (kept.count == 1 ? "1 copy" : "\(kept.count) copies")
+        let finished: String = spent.isEmpty ? "." : ", of which *\(weigh(spent))* belongs to posts that are finished."
         return Article(title: "Delete copies after posting") {
             say("This is only for copies that the app made. It never deletes your original files.")
-            Picker("When to delete copies", selection: Binding(get: { own ? -1 : now ?? -2 }, set: { v in if v == -1 { custom = true; unit = !preset && now!.truncatingRemainder(dividingBy: 24) == 0 ? 24 : 1; if !preset { amount = Int(now! / unit) } } else { save(v == -2 ? nil : v) } })) {
+            Picker("When to delete copies", selection: Binding(get: { own ? -1 : now ?? -2 }, set: choose)) {
                 ForEach(Self.presets, id: \.label) { Text($0.label).tag($0.hours ?? -2) }
-                Text(preset ? "Choose my own time" : "My own time: \(after(now!))").tag(-1.0)
+                Text(isPreset ? "Choose my own time" : "My own time: \(after(now ?? 0))").tag(-1.0)
             }.labelsHidden().fixedSize()
             if own {
                 HStack(spacing: 8) {
@@ -149,7 +164,7 @@ struct SettingsView: View {
                 }
             }
             say("A copy is deleted only after its post has gone out everywhere you picked. Files in drafts and in waiting, late or failed posts are kept. The post itself stays in your history with a small preview.")
-            rich("*\(weigh(Array(kept)))* used by \(kept.count == 1 ? "1 copy" : "\(kept.count) copies")\(spent.isEmpty ? "" : ", of which *\(weigh(spent))* belongs to posts that are finished").")
+            rich(used + finished)
             if !spent.isEmpty {
                 Button("Delete finished posts' files now") {
                     if model.sure("Delete \(Words.files(spent.count)) from posts that already went out?", "This frees \(weigh(spent)). Your original files stay.", yes: "Delete", bad: true) { model.say("Deleted \(Words.files(model.engine.store.deleteSpent(0))).") }

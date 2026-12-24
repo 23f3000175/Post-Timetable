@@ -16,7 +16,10 @@ import SwiftUI
     /// Which text is being edited: nil is the shared one.
     var tab: Platform?
     var adding: [Adding] = []
-    var tried = false, busy = false, reallyPost = false, reallyDelete = false
+    var tried = false
+    var busy = false
+    var reallyPost = false
+    var reallyDelete = false
     var error: String?
 
     @ObservationIgnored private let model: Model
