@@ -17,4 +17,4 @@ body:
     attributes:
       label: Which apps?
       multiple: true
-      options: [All, Windows, Android, macOS, Linux]
+      options: [All, Windows, Android, macOS, Raspberry Pi, Linux]

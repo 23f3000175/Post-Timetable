@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Post Timetable
+GenericName=Post scheduler
+Comment=Schedule posts to YouTube, Instagram, X and Facebook
+Exec=post-timetable
+Icon=io.github.post_timetable.PostTimetable
+Terminal=false
+Categories=Network;GTK;
+Keywords=schedule;social;YouTube;Instagram;X;Twitter;Facebook;
+StartupNotify=true
+StartupWMClass=io.github.post_timetable.PostTimetable

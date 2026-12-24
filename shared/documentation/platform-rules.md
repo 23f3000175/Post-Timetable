@@ -1,6 +1,6 @@
 # What each platform allows
 
-The apps check these rules before a post is scheduled. When a platform changes one, update it in every app: `Rules.cs` (Windows), `Rules.kt` (Android), `Rules.swift` (macOS) and `public/rules.js` (Linux).
+The apps check these rules before a post is scheduled. When a platform changes one, update it in every app: `Rules.cs` (Windows), `Rules.kt` (Android), `Rules.swift` (macOS), `rules.rs` (Raspberry Pi) and `public/rules.js` (Linux).
 
 | | YouTube | Instagram | X | Facebook |
 | --- | --- | --- | --- | --- |

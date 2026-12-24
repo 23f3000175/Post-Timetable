@@ -1,0 +1,15 @@
+[workspace]
+members = ["core", "app", "testhost"]
+default-members = ["app"]
+resolver = "3"
+
+[workspace.package]
+version = "1.0.0"
+edition = "2024"
+license = "GPL-3.0-only"
+authors = ["Sachin Kumar"]
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true

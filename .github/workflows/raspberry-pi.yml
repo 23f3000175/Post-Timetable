@@ -1,0 +1,109 @@
+name: Raspberry Pi app
+
+on:
+  push:
+    branches: [main]
+    paths: [apps/raspberry-pi/**, shared/**, .github/workflows/raspberry-pi.yml]
+  pull_request:
+    paths: [apps/raspberry-pi/**, shared/**, .github/workflows/raspberry-pi.yml]
+  workflow_dispatch:
+
+concurrency:
+  group: raspberry-pi-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  DEBIAN_FRONTEND: noninteractive
+
+jobs:
+  build:
+    # Raspberry Pi OS is Debian for 64-bit ARM. A package made on Debian 12 also works on Debian 13.
+    runs-on: ubuntu-24.04-arm
+    container: debian:bookworm
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Tools
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends git ca-certificates curl build-essential pkg-config libgtk-4-dev dpkg-dev librsvg2-bin python3 \
+            xvfb openbox xdotool imagemagick ffmpeg dbus dbus-x11 procps adwaita-icon-theme fontconfig
+          curl -fsSL https://sh.rustup.rs | sh -s -- -y --profile minimal --component clippy
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 20
+      - name: Build and check
+        working-directory: apps/raspberry-pi
+        run: |
+          uname -m
+          cargo clippy --workspace --all-targets --features post-timetable/testing -- -D warnings
+          cargo build --workspace --features post-timetable/testing
+          cargo test --workspace
+          cargo test -p core-engine --test real_sites -- --ignored --nocapture
+      - name: Behavior tests
+        run: shared/tests/run.sh "$PWD/apps/raspberry-pi/target/debug/testhost"
+      - name: Sign-in test
+        run: |
+          node shared/tests/platforms.mjs > /dev/null & stand_in=$!
+          curl --silent --retry 20 --retry-delay 1 --retry-connrefused -o /dev/null http://127.0.0.1:9100/net
+          GOOGLE_BASE=http://127.0.0.1:9100 GOOGLE_TOKEN_URL=http://127.0.0.1:9100/gtoken X_BASE=http://127.0.0.1:9100 apps/raspberry-pi/target/debug/testhost signin | tee signin.txt
+          kill $stand_in
+          test "$(grep -c "signed in as" signin.txt)" = 2
+      - name: Walk through the app
+        run: |
+          PICTURES="$RUNNER_TEMP/pictures" apps/raspberry-pi/tests/walk.sh
+      - name: Build the package
+        run: apps/raspberry-pi/build.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: PostTimetable-RaspberryPi
+          path: apps/raspberry-pi/out/*.deb
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: Pictures
+          path: ${{ runner.temp }}/pictures
+          if-no-files-found: ignore
+
+  install:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        debian: [bookworm, trixie]
+    runs-on: ubuntu-24.04-arm
+    container: debian:${{ matrix.debian }}
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: PostTimetable-RaspberryPi
+      - name: Install it and open it
+        run: |
+          apt-get update
+          apt-get install -y ./PostTimetable-RaspberryPi-arm64.deb
+          apt-get install -y --no-install-recommends dbus desktop-file-utils
+          apt-get install -y --no-install-recommends labwc grim || apt-get install -y --no-install-recommends xvfb openbox imagemagick
+          post-timetable --version
+          desktop-file-validate /usr/share/applications/io.github.post_timetable.PostTimetable.desktop
+          fc-list | grep -c Barlow
+          PICTURES="$RUNNER_TEMP" apps/raspberry-pi/tests/desktop.sh
+      - name: Remove it
+        run: apt-get remove -y post-timetable && ! command -v post-timetable
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: Installed on ${{ matrix.debian }}
+          path: ${{ runner.temp }}/installed.png
+          if-no-files-found: ignore

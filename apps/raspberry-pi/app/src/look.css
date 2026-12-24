@@ -1,0 +1,150 @@
+/* The colors come from shared/assets/themes.json and are added in front of this file. */
+window, .app { font-family: Barlow, sans-serif; font-weight: 500; font-size: 15px; color: @ink; background: @paper; }
+window.csd { border-radius: 10px 10px 0 0; }
+.app * { -gtk-icon-shadow: none; text-shadow: none; }
+label { color: inherit; }
+label selection, textview text selection, entry selection, spinbutton selection { background: @mark; color: @markInk; }
+link, label link { color: @go; }
+separator { background: @line; min-width: 1px; min-height: 1px; }
+scrolledwindow, viewport { background: transparent; }
+scrollbar { background: transparent; border: none; }
+scrollbar slider { background: alpha(@ink2, .45); min-width: 7px; min-height: 7px; }
+tooltip, tooltip.background { background: @ink; color: @paper; border-radius: 8px; }
+tooltip label { color: @paper; }
+headerbar { background: @ground; color: @ink; box-shadow: none; border-bottom: 1px solid @line; min-height: 48px; }
+headerbar:backdrop { background: @ground; }
+
+/* Text */
+.b { font-weight: 600; }
+.xb { font-weight: 700; }
+.big { font-size: 26px; font-weight: 700; }
+.title { font-size: 20px; font-weight: 700; }
+.day { font-size: 17px; font-weight: 600; }
+.small { font-size: 14px; }
+.tiny { font-size: 13px; }
+.dim { color: @ink2; }
+.bad { color: @bad; }
+.good { color: @good; }
+.clock { font-size: 48px; font-weight: 700; font-feature-settings: "tnum"; }
+.clock.days { font-size: 34px; }
+.num { font-feature-settings: "tnum"; }
+.mono { font-family: monospace; font-size: 13px; }
+
+/* Buttons */
+button, menubutton > button, dropdown > button { font-family: inherit; background: @paper; background-image: none; color: @ink; border: 1.5px solid @edge; border-radius: 10px; box-shadow: none; padding: 5px 13px; min-height: 22px; font-weight: 600; font-size: 15px; outline-color: @go; }
+button:hover, dropdown > button:hover { background: @soft; }
+button:active { background: @soft2; }
+button:disabled { opacity: .5; }
+button.go, button.on, button:checked { background: @go; color: @goInk; border-color: @go; }
+button.go:hover, button.on:hover, button:checked:hover { background: shade(@go, 1.08); }
+button.new { background: @new; color: #3d2229; border-color: @new; }
+button.new:hover { background: shade(@new, 1.04); }
+button.warn { color: @bad; border-color: @bad; }
+button.warn:hover { background: @bad2; }
+button.flat { background: transparent; border-color: transparent; padding: 3px 9px; }
+button.flat:hover { background: alpha(@soft2, .8); }
+button.link { background: transparent; border: none; padding: 2px 0; font-size: 14px; font-weight: 500; color: @ink2; text-decoration: underline; min-height: 0; }
+button.add { background: transparent; border-color: transparent; color: @ink2; font-weight: 500; opacity: .6; padding: 4px 11px; }
+button.add:hover, button.add:focus { opacity: 1; background: alpha(@soft2, .8); }
+.over button.add { opacity: 1; }
+headerbar button { padding: 4px 12px; background: transparent; border-color: transparent; }
+headerbar button:hover { background: @soft2; }
+headerbar button.on { background: @go; border-color: @go; }
+headerbar button.new { background: @new; border-color: @new; }
+headerbar .views { background: @soft2; border-radius: 10px; padding: 2px; }
+headerbar .views button { padding: 2px 13px; border-radius: 8px; }
+windowcontrols button { color: @ink; min-width: 22px; padding: 4px; }
+
+/* Fields */
+entry, spinbutton, textview, .field { font-family: inherit; background: @paper; background-image: none; color: @ink; border: 1.5px solid @edge; border-radius: 10px; box-shadow: none; outline: none; caret-color: @ink; }
+entry { min-height: 34px; padding: 0 10px; }
+spinbutton { padding: 0; min-height: 34px; }
+spinbutton text { padding: 0 4px 0 10px; background: transparent; }
+spinbutton button { border: none; background: transparent; border-radius: 0; padding: 0 8px; min-height: 0; color: @ink2; }
+entry:focus-within, spinbutton:focus-within, .field:focus-within { border-color: @go; }
+textview, textview text { background: transparent; border: none; color: @ink; }
+.field textview { padding: 9px 10px; }
+checkbutton { color: @ink; outline-color: @go; }
+checkbutton check, checkbutton radio { background: @paper; background-image: none; border: 1.5px solid @edge; box-shadow: none; min-width: 16px; min-height: 16px; color: @goInk; -gtk-icon-shadow: none; }
+checkbutton check:checked, checkbutton radio:checked { background: @go; border-color: @go; color: @goInk; }
+popover > contents, popover.menu > contents { background: @paper; color: @ink; border: 1px solid @edge; border-radius: 12px; box-shadow: 0 4px 14px alpha(black, .18); font-family: Barlow, sans-serif; font-weight: 500; }
+popover > arrow { background: @paper; }
+popover listview { background: transparent; color: @ink; }
+popover listview row { border-radius: 8px; padding: 6px 10px; }
+popover listview row:hover, popover listview row:selected { background: @soft2; color: @ink; }
+calendar { background: transparent; color: @ink; border: none; }
+calendar > header, calendar > grid { background: transparent; }
+calendar > grid > label.day-number:selected { background: @go; color: @goInk; border-radius: 8px; }
+calendar > grid > label.today { box-shadow: none; color: @markInk; background: @mark; border-radius: 8px; }
+calendar button { border: none; background: transparent; }
+
+/* The YT, IG, X and FB labels */
+.code { border-radius: 5px; border: 1px solid transparent; font-size: 11.5px; font-weight: 600; min-width: 16px; padding: 0 4px; min-height: 16px; color: white; }
+.code.youtube { background: #c93c37; border-color: #c93c37; }
+.code.instagram { background: #ad4a8b; border-color: #ad4a8b; }
+.code.facebook { background: #3f6cb8; border-color: #3f6cb8; }
+.code.x { background: #26292b; border-color: #26292b; }
+.code.posted { background: @paper; color: @good; border-color: @good; }
+.code.wrong { background: @paper; color: @bad; border-color: @bad; }
+.code.yours { background: @mark; color: @markInk; border-color: @mark; }
+.code.sending { opacity: .55; }
+
+/* Boxes */
+.card { background: @paper; color: @ink; border: 1.5px solid transparent; border-radius: 12px; padding: 10px 13px; }
+.card.soft { background: @soft; }
+.card.plain { border-color: @line; }
+.card.chosen { background: @soft; border-color: @go; }
+.card.mark { background: @mark2; }
+.card.wrong { background: @bad2; }
+.card.edge { border-color: @bad; }
+.press { outline-color: @go; border-radius: 10px; }
+.rail { background: @rail; }
+.rail .entry { border-bottom: 1px solid @railLine; padding: 6px 0; border-radius: 0; }
+.line { border-top: 1px solid @line; }
+.soft { background: @soft; }
+
+/* Calendar */
+.dayname { background: transparent; border: none; border-radius: 8px; padding: 1px 7px; min-height: 0; }
+.dayname.past { color: @ink2; font-weight: 500; }
+.dayname.today, .dayname.today:hover { background: @mark; color: @markInk; font-weight: 700; }
+.cell { padding: 5px; border-right: 1px solid @line; border-bottom: 1px solid @line; }
+.cell.other { background: @soft; }
+.drop, .cell.drop { background: @mark2; }
+.app *:drop(active) { box-shadow: none; }
+.chip { background: @soft2; border-radius: 8px; padding: 2px 6px; font-size: 13.5px; }
+.chip.narrow { padding: 2px 4px; }
+.chip.wrong { background: @bad2; }
+.chip.done { opacity: .7; background: alpha(@soft2, .5); }
+.column { border-left: 1px solid @line; }
+.now { background: @mark; min-height: 3px; }
+.tab { background: @soft; border: 1.5px solid transparent; border-radius: 12px; padding: 6px 10px; }
+.tab:hover { background: @soft2; }
+.tab.chosen { background: @paper; border-color: @go; }
+.tab .today { background: @mark; color: @markInk; border-radius: 8px; padding: 0 7px; }
+.hour { border-top: 1px solid @line; }
+.hour.current { background: @mark2; }
+.hour .name { padding: 1px 8px; border-radius: 8px; }
+.hour.current .name { background: @mark; color: @markInk; }
+.hour .slots { border-left: 1px solid @line; }
+.row { background: @soft2; border-radius: 10px; padding: 5px 12px; }
+.row.done, .hour.current .row { background: @paper; }
+.row.wrong { background: @bad2; }
+.bulk { background: @go; color: @goInk; padding: 11px 20px; }
+.bulk button.link { color: @goInk; }
+
+/* Editor and messages */
+.scrim { background: alpha(black, .35); border: none; border-radius: 0; }
+.scrim:hover { background: alpha(black, .35); }
+.panel { background: @paper; box-shadow: -4px 0 18px alpha(black, .16); }
+.pick { border: 1.5px dashed @edge; padding: 15px; border-radius: 12px; }
+.pick.drop { background: @mark2; }
+.shot { background: @soft; border-radius: 12px; }
+.shot.name { padding: 6px; }
+.tabs button { padding: 3px 11px; border: none; background: transparent; font-weight: 500; color: @ink2; }
+.tabs button.chosen { background: @soft2; color: @ink; font-weight: 600; }
+.toast { background: @ink; color: @paper; border-radius: 12px; padding: 10px 17px; box-shadow: 0 3px 10px alpha(black, .2); }
+.toast.wrong { background: @bad; }
+.toast button.link { color: @paper; font-size: 15px; font-weight: 600; }
+.dialog { background: @paper; border-radius: 16px; padding: 22px 24px; box-shadow: 0 8px 30px alpha(black, .3); }
+.theme { padding: 0; border-radius: 14px; border: 1.5px solid @edge; }
+.theme.chosen { border: 3px solid @go; }

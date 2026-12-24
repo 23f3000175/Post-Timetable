@@ -21,10 +21,10 @@ osascript -e 'tell application "System Events" to tell process "PostTimetable" t
 
 # --- dragging a post to another hour
 command -v cliclick >/dev/null || brew install -q cliclick >/dev/null 2>&1
-tell "page day" "today" "step 1" "wait 1"
+tell "page day" "today" "step 2" "wait 1"
 cliclick -w 60 dd:690,345 dm:690,350 dm:690,370 dm:690,400 dm:690,440 dm:690,470 dm:692,472 du:692,472; sleep 1.5
 shot dragged; tell "say"
-check "dragging changes the time" '[ "$(json "$A" "new Date(d.posts.find(p=>p.caption.startsWith(\"Which ending\")).when).getHours()")" != 9 ]'
+check "dragging changes the time" '[ "$(json "$A" "new Date(d.posts.find(p=>p.caption.startsWith(\"New level\")).when).getHours()")" != 12 ]'
 
 # --- posting for real, with the user's own file
 P="$T/photos"; mkdir -p "$P/old" "$P/new"; sips -s format jpeg ../Resources/icon.png --out "$P/old/story.jpg" >/dev/null; cp ../Resources/icon.png "$P/old/big.png"

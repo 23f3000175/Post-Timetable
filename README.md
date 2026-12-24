@@ -13,6 +13,7 @@ Schedule, reschedule and publish posts to YouTube, Instagram, X and Facebook fro
 | [Windows](apps/windows) | Windows 10 or 11, 64-bit | C#, .NET 10, WPF | Ready |
 | [Android](apps/android) | Android 9 or newer | Kotlin, Jetpack Compose | Ready |
 | [macOS](apps/macos) | macOS 14 or newer | Swift, SwiftUI | Ready |
+| [Raspberry Pi](apps/raspberry-pi) | Raspberry Pi OS with desktop, 64-bit, Debian 12 or 13 | Rust, GTK 4 | Ready |
 | [Linux](apps/linux) | Node.js 20 or newer | JavaScript | Ready |
 
 Each app is separate and keeps its own posts. Its folder explains how to install, use and build it.
@@ -50,4 +51,5 @@ Post Timetable is free software. You can use, change and share it under the term
 Some parts keep their own licenses:
 
 - The Barlow and Barlow Semi Condensed fonts are under the [SIL Open Font License 1.1](shared/assets/fonts/OFL.txt).
+- The Rust libraries in the Raspberry Pi app keep the licenses listed in its package.
 - The Gradle Wrapper in `apps/android` is under the Apache License 2.0.

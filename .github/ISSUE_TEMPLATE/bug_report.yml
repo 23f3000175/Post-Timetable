@@ -9,7 +9,7 @@ body:
     id: app
     attributes:
       label: Which app?
-      options: [Windows, Android, macOS, Linux]
+      options: [Windows, Android, macOS, Raspberry Pi, Linux]
     validations:
       required: true
   - type: dropdown

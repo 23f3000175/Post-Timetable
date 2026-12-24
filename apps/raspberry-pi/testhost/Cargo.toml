@@ -1,0 +1,12 @@
+[package]
+name = "testhost"
+description = "For tests only: puts the same web interface as the Linux app around the engine."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+async-channel = "2"
+core-engine = { path = "../core" }
+glib = "0.22"
+serde_json = "1"
