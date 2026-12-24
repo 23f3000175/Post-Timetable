@@ -12,7 +12,13 @@ swift build "${flags[@]}"
 rm -rf out; mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources/Fonts"
 cp "$(swift build "${flags[@]}" --show-bin-path)/PostTimetable" "$app/Contents/MacOS/"
 cp Resources/Info.plist "$app/Contents/"
+# Lets test builds talk to the stand-in platforms on this Mac.
+[ -n "${TESTING:-}" ] && plutil -insert NSAppTransportSecurity -json '{"NSAllowsLocalNetworking":true}' "$app/Contents/Info.plist"
 cp $assets/fonts/* "$app/Contents/Resources/Fonts/"
+
+# The green of checkboxes and other standard controls.
+xcrun actool Resources/Assets.xcassets --compile "$app/Contents/Resources" --platform macosx --minimum-deployment-target 14.0 --accent-color AccentColor --output-partial-info-plist out/accent.plist >/dev/null
+rm out/accent.plist
 
 # The icon in every size that macOS asks for.
 set=out/icon.iconset; mkdir -p $set

@@ -57,6 +57,9 @@ import SwiftUI
         case "alert": model.testAlert()
         case "set": model.engine.changeSettings { s in if a == "copies" { s.keepCopies = b == "on" } else { s.whenOffline = b } }
         case "login": do { try Startup.set(a == "on"); print("login item \(Startup.on)") } catch { print("login item: \(error.localizedDescription)") }
+        case "beyond": if let p = Platform(rawValue: a) { draft?.pick(p, "platform") }
+        case "wait": try? await Task.sleep(for: .seconds(Double(a)!))
+        case "quit": NSApp.terminate(nil)
         case "say": print(windows(app)); print("sheet \(model.sheet?.id ?? "none"), toast \(model.toast?.text ?? "none"), error \(draft?.error ?? "none"), problems \(draft?.problems.map(\.text) ?? [])")
         case "picture": picture(app, URL(filePath: dir).appending(path: a + ".png"))
         default: print("Unknown: \(c)")

@@ -41,7 +41,11 @@ import SwiftUI
 
     private func show(_ id: String, _ title: String, _ body: String, category: String?, action: String?, ids: [String]) {
         Task {
-            guard await Self.allowed() else { return panel(id, title, body, action, ids) }
+            guard await Self.allowed() else {
+                // The open window already shows it under Needs you.
+                if id == "test" || !NSApp.isActive || !model.windowIsOpen() { panel(id, title, body, action, ids) }
+                return
+            }
             let c = UNMutableNotificationContent()
             c.title = title; c.body = body; c.sound = .default; c.userInfo = ["posts": ids]
             if let category { c.categoryIdentifier = category }
@@ -53,6 +57,9 @@ import SwiftUI
         center.removeDeliveredNotifications(withIdentifiers: [id])
         if let p = panels.removeValue(forKey: id) { p.close(); arrange() }
     }
+
+    /// The user opened the window, which shows the same things.
+    func closePanels() { for id in panels.keys where id != "test" { close(id) } }
 
     // MARK: Answers
 

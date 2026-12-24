@@ -115,7 +115,7 @@ import SwiftUI
             view.sizingOptions = [.minSize]
             let w = NSWindow(contentViewController: view)
             w.styleMask = [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView]
-            w.title = "Post Timetable"; w.toolbarStyle = .unified; w.isReleasedWhenClosed = false; w.delegate = self; w.tabbingMode = .disallowed
+            w.title = "Post Timetable"; w.titleVisibility = .hidden; w.toolbarStyle = .unified; w.isReleasedWhenClosed = false; w.delegate = self; w.tabbingMode = .disallowed
             w.setContentSize(NSSize(width: 1360, height: 860)); w.center()
             w.setFrameAutosaveName("main")
             window = w
@@ -126,7 +126,7 @@ import SwiftUI
         model.minute += 1
         model.askLate()
     }
-    func windowDidBecomeKey(_ n: Notification) { if model?.late.isEmpty == false { notices?.close(.missed) } }
+    func windowDidBecomeKey(_ n: Notification) { notices?.closePanels() }
     func applicationShouldHandleReopen(_ a: NSApplication, hasVisibleWindows: Bool) -> Bool { bring(); return false }
     func application(_ a: NSApplication, open urls: [URL]) { bring() }
     func applicationShouldTerminateAfterLastWindowClosed(_ a: NSApplication) -> Bool { false }

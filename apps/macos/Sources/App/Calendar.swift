@@ -14,6 +14,9 @@ private struct DayName: View {
     }
 }
 
+/// Gives a new page a moment to be laid out, so it can be scrolled.
+@MainActor private func settle() async { try? await Task.sleep(for: .milliseconds(60)) }
+
 /// A post in the month and week views.
 private struct Chip: View {
     enum Shape { case line, tall, narrow }
@@ -30,7 +33,7 @@ private struct Chip: View {
                 case .narrow: VStack(alignment: .leading, spacing: 1) { time; Codes(post: post) }
                 }
             }
-            .padding(.horizontal, 6).padding(.vertical, 3).frame(maxWidth: .infinity, maxHeight: shape == .line ? nil : .infinity, alignment: .topLeading).clipped()
+            .padding(.horizontal, 6).padding(.vertical, 3).frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: shape == .line ? nil : .infinity, alignment: .topLeading).clipped()
             .background(Words.isAlert(post) ? theme.bad2 : post.isDone ? theme.paper.opacity(0.6) : theme.soft2, in: RoundedRectangle(cornerRadius: 8))
         }.opacity(post.isDone ? 0.75 : 1).help(model.words.title(post))
     }
@@ -56,7 +59,7 @@ struct MonthView: View {
                                     let d = start.adding(w * 7 + i, .day)
                                     MonthCell(model: model, day: d, inMonth: d >= first && d < after).overlay(alignment: .trailing) { if i < 6 { theme.line.frame(width: 1) } }
                                 }
-                            }.frame(height: max(128, g.size.height / CGFloat(weeks))).overlay(alignment: .bottom) { if w < weeks - 1 { theme.line.frame(height: 1) } }
+                            }.frame(height: max(136, g.size.height / CGFloat(weeks))).overlay(alignment: .bottom) { if w < weeks - 1 { theme.line.frame(height: 1) } }
                         }
                     }
                 }
@@ -81,7 +84,7 @@ private struct MonthCell: View {
             ForEach(posts.prefix(show)) { Chip(model: model, post: $0) }
             if posts.count > show { Button("\(posts.count - show) more") { model.open(day) }.buttonStyle(.app(.link)).padding(.leading, 7) }
         }
-        .padding(5).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading).background(target ? theme.mark2 : inMonth ? theme.paper : theme.soft).contentShape(Rectangle())
+        .padding(5).frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity, alignment: .topLeading).clipped().background(target ? theme.mark2 : inMonth ? theme.paper : theme.soft).contentShape(Rectangle())
         .onHover { over = $0 }.onTapGesture(count: 2) { if day >= Date().day { model.newPost(on: day) } }
         .dropDestination(for: Moved.self) { m, _ in m.first.map { model.drop($0) { $0.time(on: day) } } ?? false } isTargeted: { target = $0 }
     }
@@ -101,7 +104,7 @@ struct WeekView: View {
                 Color.clear.frame(width: 62, height: 1)
                 ForEach(0..<7, id: \.self) { i in
                     let d = start.adding(i, .day), n = model.posts(on: d).count
-                    HStack(spacing: 5) { DayName(model: model, day: d, text: d.formatted(.dateTime.weekday(.abbreviated).day()), count: n); if n > 0 { Text("\(n)").font(.app(14)).foregroundStyle(theme.ink2) } }.padding(.leading, 4).frame(maxWidth: .infinity, alignment: .leading)
+                    HStack(spacing: 5) { DayName(model: model, day: d, text: d.formatted(.dateTime.weekday(.abbreviated).day()), count: n); if n > 0 { Text("\(n)").font(.app(14)).foregroundStyle(theme.ink2) } }.padding(.leading, 4).frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
                 }
             }.padding(.vertical, 5).background(theme.soft)
             ScrollViewReader { scroll in
@@ -114,7 +117,7 @@ struct WeekView: View {
                     }
                     .background(alignment: .topLeading) { ForEach(1..<24, id: \.self) { h in theme.line.frame(height: 1).padding(.leading, 62).offset(y: CGFloat(h) * Self.hour) } }
                 }
-                .onAppear { scroll.scrollTo(max(0, Date().hour - 2), anchor: .top) }
+                .task { await settle(); scroll.scrollTo(max(0, Date().hour - 2), anchor: .top) }
             }
         }
     }
@@ -141,7 +144,7 @@ private struct WeekColumn: View {
                 theme.mark.frame(height: 3).overlay(alignment: .leading) { Circle().fill(theme.mark).frame(width: 13, height: 13).offset(x: -6) }.offset(y: y(Date())).allowsHitTesting(false).accessibilityHidden(true)
             }
         }
-        .frame(maxWidth: .infinity).frame(height: 24 * WeekView.hour).overlay(alignment: .leading) { theme.line.frame(width: 1) }
+        .frame(minWidth: 0, maxWidth: .infinity).frame(height: 24 * WeekView.hour).overlay(alignment: .leading) { theme.line.frame(width: 1) }
         .onTapGesture(count: 2) { p in let h = Int(p.y / WeekView.hour); if day.adding(h + 1, .hour) > Date() { model.newPost(on: day, hour: h) } }
         .dropDestination(for: Moved.self) { m, at in
             // The pointer is near the middle of the post it holds.
@@ -164,8 +167,8 @@ struct DayView: View {
             (posts.isEmpty ? Text("No posts on this day. Pick an hour to add one.") : rich("*\(Words.posts(posts.count))*  \(Words.tally(posts))")).padding(.horizontal, 22).padding(.top, 14).padding(.bottom, 12)
             ScrollViewReader { scroll in
                 ScrollView { VStack(spacing: 0) { ForEach(0..<24, id: \.self) { h in HourRow(model: model, day: d, hour: h, posts: posts.filter { Date(ms: $0.at).hour == h }, now: now).id(h) } }.padding(.bottom, 30) }
-                    .onAppear { scroll.scrollTo(d.isToday ? max(0, now.hour - 3) : 0, anchor: .top) }
-                    .onChange(of: d) { scroll.scrollTo(d.isToday ? max(0, now.hour - 3) : min(posts.first.map { max(0, Date(ms: $0.at).hour - 2) } ?? 7, 12), anchor: .top) }
+                    // Starts near now, or near the first post of another day.
+                    .task(id: d) { await settle(); scroll.scrollTo(d.isToday ? max(0, now.hour - 3) : min(posts.first.map { max(0, Date(ms: $0.at).hour - 2) } ?? 7, 12), anchor: .top) }
             }
         }
     }
