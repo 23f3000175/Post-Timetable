@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Walks through the real app on a Mac, against stand-in platforms, and prints pictures of it.
+# Walks through the real app on a Mac, against stand-in platforms, and takes pictures of it.
 # Needs a build made with: TESTING=1 ./build.sh
+#   PICTURES=folder ./walk.sh   to keep pictures of every page
 cd "$(dirname "$0")" || exit 1
 here=$PWD root=$(cd ../../.. && pwd) app="$PWD/../out/Post Timetable.app" T=$(mktemp -d) failed=0
 T=$(cd "$T" && pwd -P); mkdir "$T/pictures"
@@ -41,8 +42,9 @@ for f in ~/Library/Logs/DiagnosticReports/PostTimetable*; do
     console.log(JSON.stringify(r.exception),JSON.stringify(r.asi||{}));for(const f of t.frames.slice(0,30))console.log('   ',r.usedImages[f.imageIndex]?.name,f.symbol||f.imageOffset)})"
 done
 echo "--- app log"; cat "$T/app.log" "$T/app.err" | tail -40
-for f in "$T"/pictures/*.png; do
-  sips -s format jpeg -s formatOptions 60 --resampleWidth 1400 "$f" --out "${f%.png}.jpg" >/dev/null 2>&1
+[ -n "${PICTURES:-}" ] && mkdir -p "$PICTURES" && cp "$T"/pictures/*.png "$PICTURES/"
+[ -n "${PRINT:-}" ] && for f in "$T"/pictures/*.png; do
+  sips -s format jpeg -s formatOptions 60 "$f" --out "${f%.png}.jpg" >/dev/null 2>&1
   echo "PICTURE $(basename "${f%.png}") $(base64 < "${f%.png}.jpg" | tr -d '\n')"
 done
 exit $failed

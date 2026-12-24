@@ -1,6 +1,7 @@
 # --- every page
 A="$T/a"; node sample.mjs "$A"
 launch "$A" accounts
+tell "size 1360 860" "say"; screencapture -x -o -l "$(grep -o '[0-9]* "(1) Post Timetable"' "$T/app.log" | tail -1 | cut -d' ' -f1)" "$T/pictures/window.png"
 tell "size 1014 700"; shot month
 check "sign-ins are encrypted on disk" '! grep -q storyhouse "$A/timetable.json" && [ -n "$(json "$A" d.vault)" ]'
 tell "page week" "step 1"; shot week
@@ -37,6 +38,9 @@ check "posts once, with the window closed and the photo moved" '[ "$(sent "Walk 
 check "found the photo under its new name" 'json "$A" "Object.values(d.media).map(m=>m.path)" | grep -q new/renamed.jpg'
 tell "bring" "new" "file $P/old/big.png" "wait 1.5" "text Walk two" "in 900" "save" "say"
 check "a PNG gets a JPG version" 'json "$A" "Object.values(d.media).find(m=>m.name===\"big.png\").type" | grep -q image/jpeg'
+tell "new" "file $PWD/clip.mp4" "wait 3" "on youtube" "on x" "title Clip" "text Walk three" "in 3600" "say" "save" "say"
+check "reads a video's length and shape" '[ "$(json "$A" "Object.values(d.media).filter(m=>m.name===\"clip.mp4\").map(m=>[m.w,m.h,Math.round(m.duration),m.thumb])")" = "[ [ 360, 640, 4, true ] ]" ]'
+tell "login on" "login off"
 tell "move 60 Walk two" "say"; shot toast
 rm "$P/new/renamed.jpg"
 

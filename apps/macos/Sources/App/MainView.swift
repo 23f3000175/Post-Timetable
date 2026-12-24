@@ -30,7 +30,7 @@ struct MainView: View {
         }
         ToolbarItemGroup(placement: .primaryAction) {
             tool(.list, "List", "list.bullet"); tool(.accounts, "Accounts", "person.crop.circle"); tool(.settings, "Settings", "slider.horizontal.3")
-            Button { model.newPost() } label: { Label("New post", systemImage: "plus").labelStyle(.titleAndIcon) }.buttonStyle(.borderedProminent).help("Write a new post")
+            Button("New post") { model.newPost() }.buttonStyle(.app(.new)).help("Write a new post")
         }
     }
     private func tool(_ p: Page, _ name: String, _ icon: String) -> some View {
