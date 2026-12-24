@@ -2,16 +2,16 @@ name: Linux
 on:
   push:
     branches: [main]
-    paths: ["apps/linux/**", ".github/workflows/linux.yml"]
+    paths: ["apps/linux/**", "shared/tests/**", ".github/workflows/linux.yml"]
   pull_request:
-    paths: ["apps/linux/**", ".github/workflows/linux.yml"]
+    paths: ["apps/linux/**", "shared/tests/**", ".github/workflows/linux.yml"]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -22,3 +22,6 @@ jobs:
         run: |
           DATA_DIR="$RUNNER_TEMP/data" node server.js &
           curl --fail --silent --show-error --retry 20 --retry-delay 1 --retry-connrefused -o /dev/null http://127.0.0.1:4680/api/state
+          kill %1
+      - name: Behavior tests
+        run: shared/tests/run.sh "node $PWD/apps/linux/server.js"

@@ -26,6 +26,7 @@ local.properties
 *.aab
 
 # macOS
+apps/macos/out/
 .DS_Store
 DerivedData/
 .build/

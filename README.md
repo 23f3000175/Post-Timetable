@@ -12,12 +12,12 @@ Schedule, reschedule and publish posts to YouTube, Instagram, X and Facebook fro
 | --- | --- | --- | --- |
 | [Windows](apps/windows) | Windows 10 or 11, 64-bit | C#, .NET 10, WPF | Ready |
 | [Android](apps/android) | Android 9 or newer | Kotlin, Jetpack Compose | Ready |
-| [macOS](apps/macos) | | Swift, SwiftUI | Planned |
+| [macOS](apps/macos) | macOS 14 or newer | Swift, SwiftUI | Ready |
 | [Linux](apps/linux) | Node.js 20 or newer | JavaScript | Ready |
 
 Each app is separate and keeps its own posts. Its folder explains how to install, use and build it.
 
-The Windows and Android apps have been tested in emulators and against stand-ins for the platforms, not yet with real accounts. Try one unimportant post first.
+The apps have been tested against stand-ins for the platforms, not yet with real accounts. Try one unimportant post first.
 
 ## What it does
 
@@ -33,7 +33,7 @@ Automatic posting needs a one-time setup for each platform: see [Connecting acco
 
 ```
 apps/      One folder for each app
-shared/    Icon, font, colors and documentation for all apps
+shared/    Icon, font, colors, documentation and tests for all apps
 docs/      Architecture and screenshots
 assets/    Images for this page
 .github/   Automatic builds and issue forms

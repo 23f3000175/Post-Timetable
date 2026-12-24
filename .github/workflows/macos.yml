@@ -1,0 +1,60 @@
+name: macOS app
+
+on:
+  push:
+    branches: [main]
+    paths: [apps/macos/**, shared/tests/**, .github/workflows/macos.yml]
+  pull_request:
+    paths: [apps/macos/**, shared/tests/**, .github/workflows/macos.yml]
+  workflow_dispatch:
+
+concurrency:
+  group: macos-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  engine:
+    runs-on: macos-15-intel
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build
+        working-directory: apps/macos
+        run: swift --version && swift build
+      - name: Behavior tests
+        run: shared/tests/run.sh "$PWD/apps/macos/.build/debug/TestHost"
+      - name: Sign-in test
+        run: |
+          node shared/tests/platforms.mjs > /dev/null &
+          curl --silent --retry 20 --retry-delay 1 --retry-connrefused -o /dev/null http://127.0.0.1:9100/net
+          GOOGLE_BASE=http://127.0.0.1:9100 GOOGLE_TOKEN_URL=http://127.0.0.1:9100/gtoken X_BASE=http://127.0.0.1:9100 apps/macos/.build/debug/TestHost signin | tee signin.txt
+          test "$(grep -c "signed in as" signin.txt)" = 2
+  app:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15-intel, macos-26-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build for testing
+        run: TESTING=1 apps/macos/build.sh
+      - name: Walk through the app
+        run: PICTURES="$RUNNER_TEMP/pictures" apps/macos/tests/walk.sh
+      - name: Build the app and disk image
+        run: apps/macos/build.sh
+      - uses: actions/upload-artifact@v7
+        if: matrix.os == 'macos-26-intel'
+        with:
+          name: PostTimetable-macOS
+          path: apps/macos/out/PostTimetable.dmg
+      - uses: actions/upload-artifact@v7
+        if: always() && matrix.os == 'macos-26-intel'
+        with:
+          name: Pictures
+          path: ${{ runner.temp }}/pictures
+          if-no-files-found: ignore
