@@ -151,7 +151,7 @@ struct SettingsView: View {
         let finished: String = spent.isEmpty ? "." : ", of which *\(weigh(spent))* belongs to posts that are finished."
         return Article(title: "Delete copies after posting") {
             say("This is only for copies that the app made. It never deletes your original files.")
-            Picker("When to delete copies", selection: Binding(get: { own ? -1 : now ?? -2 }, set: choose)) {
+            Picker("When to delete copies", selection: Binding(get: { own ? -1 : now ?? -2 }, set: { choose($0) })) {
                 ForEach(Self.presets, id: \.label) { Text($0.label).tag($0.hours ?? -2) }
                 Text(isPreset ? "Choose my own time" : "My own time: \(after(now ?? 0))").tag(-1.0)
             }.labelsHidden().fixedSize()
@@ -192,7 +192,7 @@ private struct PublisherRow: View {
             VStack(alignment: .leading, spacing: 7) {
                 HStack(spacing: 7) {
                     HStack(spacing: 7) { Code(platform: p); Text(p.title).font(.app(15, .semi)) }.frame(width: 124, alignment: .leading)
-                    Picker("Who publishes on \(p.title)", selection: Binding(get: { pick }, set: set)) { Text(on ? "Post Timetable" : "Me, with a reminder").tag("app"); Text(p.scheduler).tag("platform") }.labelsHidden().frame(width: 210)
+                    Picker("Who publishes on \(p.title)", selection: Binding(get: { pick }, set: { set($0) })) { Text(on ? "Post Timetable" : "Me, with a reminder").tag("app"); Text(p.scheduler).tag("platform") }.labelsHidden().frame(width: 210)
                     Text("Takes posts").padding(.leading, 8)
                     TextField("Days ahead for \(p.title)", value: $days, format: .number).textFieldStyle(.roundedBorder).frame(width: 52).focused($typing).onSubmit(save)
                     Text("days ahead")
