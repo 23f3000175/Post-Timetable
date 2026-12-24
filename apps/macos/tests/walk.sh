@@ -43,8 +43,4 @@ for f in ~/Library/Logs/DiagnosticReports/PostTimetable*; do
 done
 echo "--- app log"; cat "$T/app.log" "$T/app.err" | tail -40
 [ -n "${PICTURES:-}" ] && mkdir -p "$PICTURES" && cp "$T"/pictures/*.png "$PICTURES/"
-[ -n "${PRINT:-}" ] && for f in "$T"/pictures/*.png; do
-  sips -s format jpeg -s formatOptions 60 "$f" --out "${f%.png}.jpg" >/dev/null 2>&1
-  echo "PICTURE $(basename "${f%.png}") $(base64 < "${f%.png}.jpg" | tr -d '\n')"
-done
 exit $failed
