@@ -30,6 +30,8 @@ pub struct Inner {
     /// Being sent or checked right now.
     active: RefCell<HashSet<(String, Platform)>>,
     checking_files: Cell<bool>,
+    /// Nothing is sent while this is off: the computer's clock may be wrong.
+    pub clock_right: Cell<bool>,
     ticked: RefCell<Rc<dyn Fn()>>,
 }
 impl Deref for Engine {
@@ -51,7 +53,7 @@ impl Engine {
     pub fn new(store: Store) -> Engine {
         let store = Rc::new(store);
         let s = store.clone();
-        Engine(Rc::new(Inner { store, net: Connectivity::new(move || s.announce()), active: RefCell::default(), checking_files: false.into(), ticked: RefCell::new(Rc::new(|| ())) }))
+        Engine(Rc::new(Inner { store, net: Connectivity::new(move || s.announce()), active: RefCell::default(), checking_files: false.into(), clock_right: true.into(), ticked: RefCell::new(Rc::new(|| ())) }))
     }
     /// Runs after each check, so alerts can be updated.
     pub fn on_tick(&self, f: impl Fn() + 'static) {
@@ -165,6 +167,9 @@ impl Engine {
     // ---------- the clock ----------
 
     pub fn tick(&self) {
+        if !self.clock_right.get() {
+            return;
+        }
         let now = now();
         let mut changed = false;
         let open: Vec<(String, i64, Platform, Target)> = {

@@ -1,5 +1,19 @@
 [package]
 name = "post-timetable"
+description = "Schedule, reschedule and publish posts to YouTube, Instagram, X and Facebook."
 version.workspace = true
 edition.workspace = true
 license.workspace = true
+
+[features]
+# For tests only: lets a script walk through the app, and talks to stand-ins for the platforms.
+testing = []
+
+[dependencies]
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+core-engine = { path = "../core" }
+gtk = { package = "gtk4", version = "0.11", features = ["v4_8"] }
+image = { version = "0.25", default-features = false, features = ["bmp", "gif", "jpeg", "png", "tiff", "webp"] }
+rustix = { version = "1", features = ["fs"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
