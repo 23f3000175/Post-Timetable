@@ -33,10 +33,10 @@ tell "close"; xdotool key ctrl+2; sleep .5; shot key-week
 xdotool key ctrl+3; sleep .5; tell "today"
 
 # --- dragging a post to another hour
-tell "page day" "today" "step 1" "wait .5"
-before=$(json "$A" 'new Date(d.posts.find(p=>p.caption.startsWith("Which ending")).when).getHours()')
+tell "page day" "today" "step 2" "wait .5"
+before=$(json "$A" 'new Date(d.posts.find(p=>p.caption.startsWith("New level")).when).getHours()')
 xdotool mousemove 700 322; sleep .2; shot drag-start; xdotool mousedown 1; for y in 330 345 370 400 440 460; do xdotool mousemove 702 $y; sleep .12; done; shot dragging; xdotool mouseup 1; sleep 1; shot dragged
-after=$(json "$A" 'new Date(d.posts.find(p=>p.caption.startsWith("Which ending")).when).getHours()')
+after=$(json "$A" 'new Date(d.posts.find(p=>p.caption.startsWith("New level")).when).getHours()')
 check "dragging changes the hour ($before to $after)" '[ "$before" != "$after" ]'
 
 # --- posting for real, with the user's own file

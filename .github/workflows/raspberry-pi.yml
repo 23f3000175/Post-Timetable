@@ -58,7 +58,6 @@ jobs:
           test "$(grep -c "signed in as" signin.txt)" = 2
       - name: Walk through the app
         run: |
-          mkdir -p ~/.fonts && cp shared/assets/fonts/*.ttf ~/.fonts/
           PICTURES="$RUNNER_TEMP/pictures" apps/raspberry-pi/tests/walk.sh
       - name: Build the package
         run: apps/raspberry-pi/build.sh

@@ -9,7 +9,7 @@ here=$PWD root=$(cd ../../.. && pwd) T=$(mktemp -d) failed=0
 app=${APP:-$PWD/../target/debug/post-timetable}
 mkdir "$T/pictures"
 export HOME="$T/home" XDG_RUNTIME_DIR="$T/run" XDG_CONFIG_HOME="$T/home/.config" XDG_DATA_HOME="$T/home/.local/share" GSK_RENDERER=cairo NO_AT_BRIDGE=1 GDK_BACKEND=x11 GTK_USE_PORTAL=0
-mkdir -p "$HOME" "$XDG_RUNTIME_DIR" "$XDG_DATA_HOME"; chmod 700 "$XDG_RUNTIME_DIR"; [ -d /root/.fonts ] && ln -s /root/.fonts "$HOME/.fonts"
+mkdir -p "$HOME" "$XDG_RUNTIME_DIR" "$XDG_DATA_HOME"; chmod 700 "$XDG_RUNTIME_DIR"; ln -s "$root/shared/assets/fonts" "$HOME/.fonts"
 export DISPLAY=:${SCREEN:-77}
 Xvfb "$DISPLAY" -screen 0 1440x900x24 >/dev/null 2>&1 & screen=$!
 sleep 1; openbox >/dev/null 2>&1 & wm=$!
