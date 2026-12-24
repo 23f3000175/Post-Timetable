@@ -40,7 +40,7 @@ extension HasStore {
         var status: [String: Any] = ["privacyStatus": publishAt == nil ? t.visibility : "private", "selfDeclaredMadeForKids": t.kids]
         if let publishAt {
             // Whole seconds and milliseconds apart, so no rounding creeps in.
-            status["publishAt"] = Date(timeIntervalSince1970: Double(publishAt / 1000)).formatted(.iso8601).dropLast() + String(format: ".%03dZ", Int(publishAt % 1000))
+            status["publishAt"] = String(Date(timeIntervalSince1970: Double(publishAt / 1000)).formatted(.iso8601).dropLast()) + String(format: ".%03dZ", Int(publishAt % 1000))
         }
         return ["snippet": [
             "title": (t.title ?? "").trimmingCharacters(in: .whitespacesAndNewlines), "description": post.text(for: p), "categoryId": t.category ?? "22",
