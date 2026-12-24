@@ -17,7 +17,6 @@ tell "theme blossom" "page month"
 osascript -e 'tell application "System Events" to keystroke "n" using command down' && sleep 1.5 && shot shortcut
 tell "say" "close"
 osascript -e 'tell application "System Events" to keystroke "3" using command down'; sleep 1
-osascript -e 'tell application "System Events" to tell process "PostTimetable" to get name of every menu bar item of menu bar 1'
 osascript -e 'tell application "System Events" to tell process "PostTimetable" to click menu bar item 1 of menu bar 2' & sleep 1.5; shot menubar; osascript -e 'tell application "System Events" to key code 53'
 
 # --- dragging a post to another hour

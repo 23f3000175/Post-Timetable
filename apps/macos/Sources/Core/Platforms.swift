@@ -38,7 +38,10 @@ extension HasStore {
     private func resource(_ post: Post, _ publishAt: Int64?) -> [String: Any] {
         let t = post[p] ?? Target()
         var status: [String: Any] = ["privacyStatus": publishAt == nil ? t.visibility : "private", "selfDeclaredMadeForKids": t.kids]
-        if let publishAt { status["publishAt"] = Date(timeIntervalSince1970: Double(publishAt) / 1000).formatted(.iso8601.year().month().day().time(includingFractionalSeconds: true).timeZone(separator: .omitted)) }
+        if let publishAt {
+            // Whole seconds and milliseconds apart, so no rounding creeps in.
+            status["publishAt"] = Date(timeIntervalSince1970: Double(publishAt / 1000)).formatted(.iso8601).dropLast() + String(format: ".%03dZ", Int(publishAt % 1000))
+        }
         return ["snippet": [
             "title": (t.title ?? "").trimmingCharacters(in: .whitespacesAndNewlines), "description": post.text(for: p), "categoryId": t.category ?? "22",
             "tags": (t.tags ?? "").split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty },
