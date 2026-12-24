@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Stands in for desktop alerts: writes down what was shown, and presses the button named in "choice".
+[ "$1" = --help ] && { echo "  -A, --action=[NAME=]Text..."; exit 0; }
+echo "$*" | tr '\n' '|' >> "$WORK/alerts.log"; echo >> "$WORK/alerts.log"
+[ -f "$WORK/nodesktop" ] && exit 1
+trap 'echo CLOSED >> "$WORK/alerts.log"; exit 0' INT TERM
+while true; do
+  if [ -s "$WORK/choice" ]; then cat "$WORK/choice"; rm "$WORK/choice"; exit 0; fi
+  sleep .1
+done

@@ -1,0 +1,23 @@
+name: macOS app
+
+on:
+  push:
+    paths: [apps/macos/**, shared/tests/**, .github/workflows/macos.yml]
+  pull_request:
+    paths: [apps/macos/**, shared/tests/**, .github/workflows/macos.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  engine:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build
+        working-directory: apps/macos
+        run: swift --version && swift build
+      - name: Behavior tests
+        run: shared/tests/run.sh "$PWD/apps/macos/.build/debug/TestHost"
