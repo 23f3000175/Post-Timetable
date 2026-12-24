@@ -72,12 +72,6 @@ jobs:
           path: ${{ runner.temp }}/pictures
           if-no-files-found: ignore
 
-      - name: Print
-        if: always()
-        run: |
-          cd "$RUNNER_TEMP/pictures" && for f in month week small-month night-editor alert drag-start dragging dragged; do convert $f.png -resize 50% -quality 60 $f.jpg; done
-          for f in "$RUNNER_TEMP"/pictures/*.jpg "$GITHUB_WORKSPACE"/apps/raspberry-pi/out/*.deb; do echo "<<<$(basename "$f")"; base64 -w 4000 "$f"; echo ">>>"; done
-
   install:
     needs: build
     strategy:
@@ -105,9 +99,6 @@ jobs:
           desktop-file-validate /usr/share/applications/io.github.post_timetable.PostTimetable.desktop
           fc-list | grep -c Barlow
           PICTURES="$RUNNER_TEMP" apps/raspberry-pi/tests/desktop.sh
-      - name: Print
-        run: |
-          echo "<<<installed-${{ matrix.debian }}.png"; base64 -w 4000 "$RUNNER_TEMP/installed.png"; echo ">>>"
       - name: Remove it
         run: apt-get remove -y post-timetable && ! command -v post-timetable
       - uses: actions/upload-artifact@v7
