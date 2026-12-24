@@ -43,4 +43,11 @@ Start with [docs/architecture.md](docs/architecture.md) to see how the apps work
 
 ## License
 
-Copyright © 2026 Sachin Kumar. All rights reserved. See [LICENSE](LICENSE).
+Copyright © 2026 Sachin Kumar.
+
+Post Timetable is free software. You can use, change and share it under the terms of the GNU General Public License, version 3. If you share the app or a changed version of it, you must offer its source code under the same license. It comes with no warranty. See [LICENSE](LICENSE) for the full terms.
+
+Some parts keep their own licenses:
+
+- The Barlow and Barlow Semi Condensed fonts are under the [SIL Open Font License 1.1](shared/assets/fonts/OFL.txt).
+- The Gradle Wrapper in `apps/android` is under the Apache License 2.0.
