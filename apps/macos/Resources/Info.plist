@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleName</key><string>Post Timetable</string>
+  <key>CFBundleDisplayName</key><string>Post Timetable</string>
+  <key>CFBundleIdentifier</key><string>app.posttimetable.mac</string>
+  <key>CFBundleExecutable</key><string>PostTimetable</string>
+  <key>CFBundlePackageType</key><string>APPL</string>
+  <key>CFBundleShortVersionString</key><string>1.0</string>
+  <key>CFBundleVersion</key><string>1</string>
+  <key>CFBundleDevelopmentRegion</key><string>en</string>
+  <key>CFBundleIconFile</key><string>AppIcon</string>
+  <key>LSMinimumSystemVersion</key><string>14.0</string>
+  <key>LSApplicationCategoryType</key><string>public.app-category.social-networking</string>
+  <key>NSPrincipalClass</key><string>NSApplication</string>
+  <key>NSHighResolutionCapable</key><true/>
+  <key>ATSApplicationFontsPath</key><string>Fonts</string>
+  <key>NSHumanReadableCopyright</key><string>© 2026 Sachin Kumar</string>
+  <key>CFBundleURLTypes</key>
+  <array><dict>
+    <key>CFBundleURLName</key><string>Post Timetable</string>
+    <key>CFBundleURLSchemes</key><array><string>posttimetable</string></array>
+  </dict></array>
+  <key>UTExportedTypeDeclarations</key>
+  <array><dict>
+    <key>UTTypeIdentifier</key><string>posttimetable.post</string>
+    <key>UTTypeDescription</key><string>Post in Post Timetable</string>
+    <key>UTTypeConformsTo</key><array><string>public.data</string></array>
+  </dict></array>
+  <key>NSDesktopFolderUsageDescription</key><string>Post Timetable posts photos and videos from where you keep them.</string>
+  <key>NSDocumentsFolderUsageDescription</key><string>Post Timetable posts photos and videos from where you keep them.</string>
+  <key>NSDownloadsFolderUsageDescription</key><string>Post Timetable posts photos and videos from where you keep them.</string>
+  <key>NSRemovableVolumesUsageDescription</key><string>Post Timetable posts photos and videos from where you keep them.</string>
+  <key>NSNetworkVolumesUsageDescription</key><string>Post Timetable posts photos and videos from where you keep them.</string>
+</dict>
+</plist>
