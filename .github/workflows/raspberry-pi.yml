@@ -99,7 +99,8 @@ jobs:
         run: |
           apt-get update
           apt-get install -y ./PostTimetable-RaspberryPi-arm64.deb
-          apt-get install -y --no-install-recommends labwc grim dbus desktop-file-utils || true
+          apt-get install -y --no-install-recommends dbus desktop-file-utils
+          apt-get install -y --no-install-recommends labwc grim || apt-get install -y --no-install-recommends xvfb openbox imagemagick
           post-timetable --version
           desktop-file-validate /usr/share/applications/io.github.post_timetable.PostTimetable.desktop
           fc-list | grep -c Barlow
