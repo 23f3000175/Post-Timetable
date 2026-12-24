@@ -38,6 +38,7 @@ enum Sheet: Identifiable {
     @ObservationIgnored var bring: () -> Void = {}
     @ObservationIgnored var windowIsOpen: () -> Bool = { false }
     @ObservationIgnored var testAlert: () -> Void = {}
+    @ObservationIgnored var redrawn: () -> Void = {}
 
     enum Filter: String, CaseIterable { case coming = "Coming up", problems = "Not sent", posted = "Posted" }
 
@@ -60,6 +61,7 @@ enum Sheet: Identifiable {
         Task {
             queued = false
             version += 1
+            redrawn()
             let movable = Set(engine.db.posts.filter(Words.movable).map(\.id))
             if !picked.isSubset(of: movable) { picked.formIntersection(movable) }
             if case .editor(let d) = sheet, let id = d.postId, engine.db.post(id) == nil { sheet = nil }

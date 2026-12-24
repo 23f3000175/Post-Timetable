@@ -11,7 +11,7 @@ struct MainView: View {
         NavigationSplitView(columnVisibility: $columns) {
             RailView(model: model).navigationSplitViewColumnWidth(min: 250, ideal: 290, max: 360)
         } detail: {
-            PageView(model: model).toolbar { bar }
+            PageView(model: model).toolbar { bar }.withoutToolbarTitle()
                 .toolbarBackground(theme.ground, for: .windowToolbar).toolbarBackground(.visible, for: .windowToolbar)
         }
         .frame(minWidth: 940, minHeight: 560)
@@ -39,6 +39,8 @@ struct MainView: View {
 }
 
 extension View {
+    /// The window's name is only needed in the Window menu.
+    @ViewBuilder func withoutToolbarTitle() -> some View { if #available(macOS 15, *) { toolbar(removing: .title) } else { self } }
     func dressed(_ t: Theme) -> some View { environment(\.theme, t).font(.app()).foregroundStyle(t.ink).tint(t.go).preferredColorScheme(t.dark ? .dark : .light) }
 }
 

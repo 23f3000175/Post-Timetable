@@ -33,6 +33,9 @@ import SwiftUI
         #endif
         do {
             let store = try Store(folder: folder, vault: KeychainVault(account: given == nil ? "sign-ins" : folder.path), originals: Bookmarks())
+            #if TESTING
+            if let a = Tour.accounts { store.db.accounts = a }
+            #endif
             // Two copies of the app on one timetable would post everything twice.
             let lock = Darwin.open(folder.appending(path: "in-use").path, O_CREAT | O_RDWR, 0o600)
             if lock >= 0 && flock(lock, LOCK_EX | LOCK_NB) != 0 { model = nil; super.init(); return }
@@ -49,6 +52,8 @@ import SwiftUI
         model.bring = { [weak self] in self?.bring() }
         model.windowIsOpen = { [weak self] in self?.window?.isVisible == true }
         model.testAlert = { notices.test() }
+        model.redrawn = { [weak self] in self?.dress() }
+        dress()
         engine.ticked = { [weak self] in
             alerts.update()
             self?.stayAwake(engine.isWorking)
@@ -106,6 +111,14 @@ import SwiftUI
         exit(0)
     }
 
+    /// Menus, pickers and alerts follow the chosen colors, whatever the Mac itself uses.
+    private func dress() {
+        guard let model else { return }
+        let want: NSAppearance.Name = model.theme.dark ? .darkAqua : .aqua
+        if NSApp.appearance?.name != want { NSApp.appearance = NSAppearance(named: want) }
+        window?.titleVisibility = .hidden
+    }
+
     // MARK: The window
 
     func bring() {
@@ -121,6 +134,7 @@ import SwiftUI
             w.setFrameAutosaveName("main")
             window = w
         }
+        dress()
         window?.deminiaturize(nil)
         window?.makeKeyAndOrderFront(nil)
         NSApp.activate()

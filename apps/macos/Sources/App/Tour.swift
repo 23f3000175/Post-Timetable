@@ -13,9 +13,10 @@ import SwiftUI
         Endpoints.graph = base + "/v25.0"; Endpoints.graphVideo = Endpoints.graph; Endpoints.rupload = base
     }
 
+    static var accounts: [String: Account]? { env("ACCOUNTS").flatMap { FileManager.default.contents(atPath: $0) }.flatMap { try? JSONDecoder().decode([String: Account].self, from: $0) } }
+
     static func start(_ model: Model, _ app: Delegate) {
         guard let dir = env("TOUR") else { return }
-        if let f = env("ACCOUNTS"), let d = FileManager.default.contents(atPath: f), let a = try? JSONDecoder().decode([String: Account].self, from: d) { for (k, v) in a { if let p = Platform(rawValue: k) { model.engine.connect(p, v) } } }
         let file = URL(filePath: dir).appending(path: "do")
         Task {
             while true {

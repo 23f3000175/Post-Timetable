@@ -8,7 +8,7 @@ tell "page day" "today"; shot day
 tell "page list" "pick 3"; shot list
 tell "page settings" "pick 0"; shot settings
 tell "page month" "new" "text A new story every Friday" "on youtube" "on instagram" "on facebook" "in 4000000" "beyond x" "say"; shot editor
-tell "close" "size 1500 940"; tell "picture wide"
+tell "close" "size 1500 940"; tell "picture pictures/wide" "page week" "step 1"; tell "picture pictures/wide-week" "page month"
 tell "theme lagoon" "page accounts" "size 1014 700"; shot accounts
 tell "theme blossom" "page month"
 
@@ -18,6 +18,13 @@ tell "say" "close"
 osascript -e 'tell application "System Events" to keystroke "3" using command down'; sleep 1
 osascript -e 'tell application "System Events" to tell process "PostTimetable" to get name of every menu bar item of menu bar 1'
 osascript -e 'tell application "System Events" to tell process "PostTimetable" to click menu bar item 1 of menu bar 2' & sleep 1.5; shot menubar; osascript -e 'tell application "System Events" to key code 53'
+
+# --- dragging a post to another hour
+command -v cliclick >/dev/null || brew install -q cliclick >/dev/null 2>&1
+tell "page day" "today" "step 1" "wait 1"
+cliclick -w 60 dd:690,345 dm:690,350 dm:690,370 dm:690,400 dm:690,440 dm:690,470 dm:692,472 du:692,472; sleep 1.5
+shot dragged; tell "say"
+check "dragging changes the time" '[ "$(json "$A" "new Date(d.posts.find(p=>p.caption.startsWith(\"Which ending\")).when).getHours()")" != 9 ]'
 
 # --- posting for real, with the user's own file
 P="$T/photos"; mkdir -p "$P/old" "$P/new"; sips -s format jpeg ../Resources/icon.png --out "$P/old/story.jpg" >/dev/null; cp ../Resources/icon.png "$P/old/big.png"

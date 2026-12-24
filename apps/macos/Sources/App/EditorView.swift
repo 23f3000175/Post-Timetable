@@ -98,7 +98,7 @@ struct EditorView: View {
 
     private func take(_ items: [NSItemProvider]) -> Bool {
         let files = items.filter { $0.canLoadObject(ofClass: URL.self) }
-        for f in files { _ = f.loadObject(ofClass: URL.self) { u, _ in if let u, u.isFileURL { Task { @MainActor in draft.add([u]) } } } }
+        for f in files { _ = f.loadObject(ofClass: URL.self) { @Sendable u, _ in if let u, u.isFileURL { Task { @MainActor in draft.add([u]) } } } }
         return !files.isEmpty
     }
     private func choose() {

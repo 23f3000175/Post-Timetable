@@ -24,7 +24,7 @@ import SwiftUI
     func ask() {
         if asked { return }
         asked = true
-        center.requestAuthorization(options: [.alert, .sound, .badge]) { _, _ in }
+        center.requestAuthorization(options: [.alert, .sound, .badge]) { @Sendable _, _ in } // answers on another thread
     }
     private nonisolated static func allowed() async -> Bool {
         let s = await UNUserNotificationCenter.current().notificationSettings()

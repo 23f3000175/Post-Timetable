@@ -24,7 +24,7 @@ private struct Chip: View {
     var shape = Shape.line
     @Environment(\.theme) private var theme
     var body: some View {
-        let time = Text(Words.time(post.at)).font(.app(13.5, .semi)).lineLimit(1).fixedSize(), title = Text(model.words.title(post)).font(.app(13.5)).lineLimit(1)
+        let time = Text(Words.time(post.at)).font(.app(13.5, .semi)).lineLimit(1).fixedSize(horizontal: shape != .narrow, vertical: true).minimumScaleFactor(0.75), title = Text(model.words.title(post)).font(.app(13.5)).lineLimit(1)
         OpenPost(model: model, post: post, drag: true) {
             Group {
                 switch shape {
@@ -33,7 +33,7 @@ private struct Chip: View {
                 case .narrow: VStack(alignment: .leading, spacing: 1) { time; Codes(post: post) }
                 }
             }
-            .padding(.horizontal, 6).padding(.vertical, 3).frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: shape == .line ? nil : .infinity, alignment: .topLeading).clipped()
+            .padding(.horizontal, shape == .narrow ? 4 : 6).padding(.vertical, 3).frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: shape == .line ? nil : .infinity, alignment: .topLeading).clipped()
             .background(Words.isAlert(post) ? theme.bad2 : post.isDone ? theme.paper.opacity(0.6) : theme.soft2, in: RoundedRectangle(cornerRadius: 8))
         }.opacity(post.isDone ? 0.75 : 1).help(model.words.title(post))
     }
@@ -111,13 +111,13 @@ struct WeekView: View {
                 ScrollView {
                     HStack(alignment: .top, spacing: 0) {
                         VStack(alignment: .trailing, spacing: 0) {
-                            ForEach(0..<24, id: \.self) { h in Text(h == 0 ? "" : Words.hour(h)).font(.app(13)).foregroundStyle(theme.ink2).offset(y: -8).frame(width: 54, height: Self.hour, alignment: .topTrailing).id(h) }
+                            ForEach(0..<24, id: \.self) { h in Text(h == 0 ? "" : Words.hour(h)).font(.app(13)).foregroundStyle(theme.ink2).offset(y: -8).frame(width: 54, height: Self.hour, alignment: .topTrailing).id("hour \(h)") }
                         }.frame(width: 62, alignment: .leading)
                         ForEach(0..<7, id: \.self) { WeekColumn(model: model, day: start.adding($0, .day)) }
                     }
                     .background(alignment: .topLeading) { ForEach(1..<24, id: \.self) { h in theme.line.frame(height: 1).padding(.leading, 62).offset(y: CGFloat(h) * Self.hour) } }
                 }
-                .task { await settle(); scroll.scrollTo(max(0, Date().hour - 2), anchor: .top) }
+                .task { await settle(); scroll.scrollTo("hour \(max(0, Date().hour - 2))", anchor: .top) }
             }
         }
     }
@@ -128,17 +128,30 @@ private struct WeekColumn: View {
     @State private var target = false
     @Environment(\.theme) private var theme
 
-    /// Posts closer than an hour share the width.
-    private var groups: [[Post]] {
-        model.posts(on: day).reduce(into: []) { g, p in if let last = g.last?.last, p.at - last.at < 55 * Clock.minute { g[g.count - 1].append(p) } else { g.append([p]) } }
+    private struct Spot: Identifiable { let post: Post, lane: Int; var lanes = 1; var id: String { post.id } }
+
+    /// Posts closer than an hour go side by side, in as few lanes as possible.
+    private var spots: [Spot] {
+        var done: [Spot] = [], group: [Spot] = [], ends: [Int64] = []
+        func close() { done += group.map { Spot(post: $0.post, lane: $0.lane, lanes: ends.count) }; group = []; ends = [] }
+        for p in model.posts(on: day) {
+            if ends.allSatisfy({ $0 <= p.at }) { close() }
+            let end = p.at + 55 * Clock.minute
+            if let free = ends.firstIndex(where: { $0 <= p.at }) { ends[free] = end; group.append(Spot(post: p, lane: free)) } else { ends.append(end); group.append(Spot(post: p, lane: ends.count - 1)) }
+        }
+        close()
+        return done
     }
     private func y(_ d: Date) -> CGFloat { (CGFloat(d.hour) + CGFloat(d.minute) / 60) * WeekView.hour }
 
     var body: some View {
         ZStack(alignment: .topLeading) {
             (target ? theme.mark2 : Color.clear).contentShape(Rectangle())
-            ForEach(groups, id: \.first!.id) { g in
-                HStack(alignment: .top, spacing: 2) { ForEach(g) { p in Chip(model: model, post: p, shape: g.count > 1 ? .narrow : .tall).frame(height: 44).offset(y: min(y(Date(ms: p.at)), 24 * WeekView.hour - 44)) } }.padding(.horizontal, 2)
+            GeometryReader { g in
+                ForEach(spots) { s in
+                    let w = (g.size.width - 4) / CGFloat(s.lanes)
+                    Chip(model: model, post: s.post, shape: s.lanes > 1 ? .narrow : .tall).frame(width: max(8, w - 2), height: 44).position(x: 3 + w * (CGFloat(s.lane) + 0.5), y: min(y(Date(ms: s.post.at)), 24 * WeekView.hour - 44) + 22)
+                }
             }
             if day.isToday {
                 theme.mark.frame(height: 3).overlay(alignment: .leading) { Circle().fill(theme.mark).frame(width: 13, height: 13).offset(x: -6) }.offset(y: y(Date())).allowsHitTesting(false).accessibilityHidden(true)
@@ -220,9 +233,9 @@ private struct HourRow: View {
                 Text(Words.time(p.at)).font(.app(15, .semi)).fixedSize().frame(minWidth: 72, alignment: .leading)
                 Codes(post: p)
                 if let id = p.media.first, model.db.media[id]?.thumb == true { Preview(store: model.engine.store, id: id, size: 32, radius: 8) }
-                Text(model.words.title(p)).lineLimit(1).layoutPriority(1)
+                Text(model.words.title(p)).lineLimit(1)
                 Spacer(minLength: 8)
-                Text(say).font(.app(14)).foregroundStyle(Words.isAlert(p) ? theme.bad : p.isDone ? theme.good : theme.ink2).lineLimit(1)
+                Say(post: p, text: say)
             }.padding(.horizontal, 12).padding(.vertical, 6).background(Words.isAlert(p) ? theme.bad2 : current || p.isDone ? theme.paper : theme.soft2, in: RoundedRectangle(cornerRadius: 10))
         }.help(say)
     }

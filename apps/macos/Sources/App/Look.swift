@@ -101,6 +101,16 @@ struct Codes: View {
     var body: some View { HStack(spacing: 2) { ForEach(post.ordered, id: \.platform) { Code(platform: $0.platform, status: post.draft ? .waiting : $0.target.status) } }.fixedSize() }
 }
 
+/// How a post is doing, in one line. Short texts always fit, and long ones leave room for the title.
+struct Say: View {
+    let post: Post, text: String
+    @Environment(\.theme) private var theme
+    var body: some View {
+        Text(text).font(.app(14)).foregroundStyle(Words.isAlert(post) ? theme.bad : post.isDone ? theme.good : theme.ink2).lineLimit(1)
+            .frame(minWidth: text.count < 24 ? nil : 150, maxWidth: 340, alignment: .trailing).fixedSize(horizontal: text.count < 24, vertical: false).help(text)
+    }
+}
+
 struct Card<Content: View>: View {
     var color: Color?
     var edge: Color?

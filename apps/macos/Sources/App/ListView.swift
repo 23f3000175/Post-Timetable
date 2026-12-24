@@ -53,9 +53,9 @@ struct ListView: View {
                     Text(Words.time(p.at)).font(.app(15, .semi)).frame(width: 78, alignment: .leading)
                     Codes(post: p).frame(width: 106, alignment: .leading)
                     if let id = p.media.first, model.db.media[id]?.thumb == true { Preview(store: model.engine.store, id: id, size: 46) }
-                    Text(model.words.title(p)).lineLimit(1).layoutPriority(1)
+                    Text(model.words.title(p)).lineLimit(1)
                     Spacer(minLength: 12)
-                    Text(say).font(.app(14)).foregroundStyle(Words.isAlert(p) ? theme.bad : p.isDone ? theme.good : theme.ink2).lineLimit(1).help(say)
+                    Say(post: p, text: say)
                 }.frame(minHeight: 34)
             }
         }.padding(.vertical, 7).overlay(alignment: .top) { theme.line.frame(height: 1) }
