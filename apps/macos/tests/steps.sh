@@ -25,7 +25,7 @@ tell "page day" "today" "new" "file $P/old/story.jpg" "wait 1" "text Walk one" "
 check "the photo is used where it is, without a copy" 'json "$A" "Object.values(d.media).find(m=>m.name===\"story.jpg\").path" | grep -q old/story.jpg'
 mv "$P/old/story.jpg" "$P/new/renamed.jpg"
 tell "hide" "say"
-tell "wait 75"
+sleep 75
 check "posts once, with the window closed and the photo moved" '[ "$(sent "Walk one")" = 1 ]'
 check "found the photo under its new name" 'json "$A" "Object.values(d.media).map(m=>m.path)" | grep -q new/renamed.jpg'
 tell "bring" "new" "file $P/old/big.png" "wait 1.5" "text Walk two" "in 900" "save" "say"

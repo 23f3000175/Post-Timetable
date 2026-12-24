@@ -55,6 +55,7 @@ import SwiftUI
             if engine.db.posts.contains(where: { !$0.draft && !$0.isDone }) { notices.ask() }
             let n = model.todo.count
             NSApp.dockTile.badgeLabel = n > 0 ? "\(n)" : nil
+            self?.window?.title = n > 0 ? "(\(n)) Post Timetable" : "Post Timetable"
         }
         // Without this, macOS slows down apps whose window is closed.
         running = ProcessInfo.processInfo.beginActivity(options: .userInitiatedAllowingIdleSystemSleep, reason: "Posts go out at their set time")
@@ -111,7 +112,7 @@ import SwiftUI
         guard let model else { return }
         if window == nil {
             let view = NSHostingController(rootView: MainView(model: model))
-            view.sceneBridgingOptions = [.toolbars, .title]
+            view.sceneBridgingOptions = .toolbars
             view.sizingOptions = [.minSize]
             let w = NSWindow(contentViewController: view)
             w.styleMask = [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView]

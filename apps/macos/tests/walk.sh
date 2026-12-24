@@ -33,6 +33,13 @@ echo "ok  opens from Finder"; quit
 source "$here/steps.sh"
 
 quit; kill $platforms
+for f in ~/Library/Logs/DiagnosticReports/PostTimetable*; do
+  [ -e "$f" ] || continue
+  failed=1; echo "BAD crashed: $(basename "$f")"
+  tail -n +2 "$f" | node -e "
+    let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const r=JSON.parse(s),t=r.threads.find(t=>t.triggered)
+    console.log(JSON.stringify(r.exception),JSON.stringify(r.asi||{}));for(const f of t.frames.slice(0,30))console.log('   ',r.usedImages[f.imageIndex]?.name,f.symbol||f.imageOffset)})"
+done
 echo "--- app log"; cat "$T/app.log" "$T/app.err" | tail -40
 for f in "$T"/pictures/*.png; do
   sips -s format jpeg -s formatOptions 60 --resampleWidth 1400 "$f" --out "${f%.png}.jpg" >/dev/null 2>&1

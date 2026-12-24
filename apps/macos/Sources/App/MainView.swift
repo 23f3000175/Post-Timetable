@@ -7,14 +7,14 @@ struct MainView: View {
     @State private var columns = NavigationSplitViewVisibility.all
 
     var body: some View {
-        let theme = model.theme, needs = model.todo.count
+        let theme = model.theme
         NavigationSplitView(columnVisibility: $columns) {
             RailView(model: model).navigationSplitViewColumnWidth(min: 250, ideal: 290, max: 360)
         } detail: {
-            PageView(model: model).navigationTitle(needs > 0 ? "(\(needs)) Post Timetable" : "Post Timetable").toolbar { bar }
+            PageView(model: model).toolbar { bar }
                 .toolbarBackground(theme.ground, for: .windowToolbar).toolbarBackground(.visible, for: .windowToolbar)
         }
-        .frame(minWidth: 900, minHeight: 560)
+        .frame(minWidth: 940, minHeight: 560)
         .overlay(alignment: .bottom) { if model.sheet == nil { ToastView(model: model).padding(.bottom, model.page == .list && !model.picked.isEmpty ? 90 : 26) } }
         .sheet(item: $model.sheet) { s in
             Group { switch s { case .editor(let d): EditorView(model: model, draft: d); case .late: LateView(model: model) } }.dressed(theme)

@@ -51,7 +51,7 @@ import SwiftUI
         case "delete": await draft?.delete(); await draft?.delete()
         case "later": model.putOffLate()
         case "move": if let p = post(b) { model.move([.init(id: p.id, time: p.at + Int64(a)! * Clock.minute)], "Moved to \(Words.stamp(p.at + Int64(a)! * Clock.minute)).") }
-        case "size": NSApp.windows.first { $0.delegate === app }?.setFrame(NSRect(x: 10, y: 40, width: Double(a)!, height: Double(b)!), display: true)
+        case "size": NSApp.windows.first { $0.delegate === app }?.setFrame(NSRect(x: 10, y: (NSScreen.main?.visibleFrame.maxY ?? 800) - Double(b)!, width: Double(a)!, height: Double(b)!), display: true)
         case "hide": NSApp.windows.first { $0.delegate === app }?.performClose(nil)
         case "bring": app.bring()
         case "alert": model.testAlert()
