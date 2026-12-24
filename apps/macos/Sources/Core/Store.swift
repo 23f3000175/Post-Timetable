@@ -67,7 +67,11 @@ public protocol Vault: Sendable {
         guard let i = db.posts.firstIndex(where: { $0.id == id }), var t = db.posts[i][p] else { return }
         f(&t); db.posts[i][p] = t
     }
-    func set(_ id: String, _ f: (inout Post) -> Void) { if let i = db.posts.firstIndex(where: { $0.id == id }) { f(&db.posts[i]) } }
+    func set(_ id: String, _ f: (inout Post) -> Void) {
+        guard let i = db.posts.firstIndex(where: { $0.id == id }) else { return }
+        var p = db.posts[i] // a copy, so `f` can read the rest of the timetable
+        f(&p); db.posts[i] = p
+    }
 
     /// Adds a photo or video that stays where it is.
     public func link(_ url: URL, type: String, size: Int64, mtime: Double, sig: String?, w: Int?, h: Int?, duration: Double?) throws -> MediaItem {

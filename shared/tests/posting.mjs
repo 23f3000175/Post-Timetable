@@ -57,7 +57,7 @@ let r = await api('POST', '/api/posts', {
 });
 for (const p of ['instagram', 'facebook', 'x']) await wait(r.id, p, 'posted');
 let L = (await mock()).log;
-const find = (p, b = '') => L.filter(e => e.p.endsWith(p) && decodeURIComponent(e.b).includes(b));
+const find = (p, b = '') => L.filter(e => e.p.endsWith(p) && decodeURIComponent(e.b.replaceAll('%20', '+')).includes(b));
 assert.equal(find('/feed', 'FB+only').length, 1);
 assert(decodeURIComponent(find('/feed')[0].b).includes('attached_media[1]'));
 assert.equal(find('/media', 'CAROUSEL').length, 1);

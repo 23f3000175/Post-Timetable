@@ -128,7 +128,8 @@ struct NotFound: Error {}
 
         switch (r.method, p.dropFirst().first ?? "", p.count) {
         case ("GET", "state", 2):
-            return ["posts": raw(store.db.posts), "media": raw(store.db.media), "settings": raw(store.db.settings), "offline": engine.net.isOffline, "alerts": notify.working,
+            let media = store.db.media.mapValues { m in var o = raw(m) as! Object; if !m.missing { o["missing"] = nil }; return o }
+            return ["posts": raw(store.db.posts), "media": media, "settings": raw(store.db.settings), "offline": engine.net.isOffline, "alerts": notify.working,
                     "accounts": store.db.accounts.mapValues { a -> Object in var o: Object = ["label": a.label]; if let x = a.problem { o["problem"] = x }; return o }] as Object
         case ("POST", "posts", 2): return ["id": try await engine.create(edit()).id]
         case ("PUT", "posts", 3): try await engine.update(p[2], edit()); return none
