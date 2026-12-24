@@ -80,7 +80,7 @@ public final class LocalServer: @unchecked Sendable {
 
 /// Signs in to Google or X in the user's own browser. The browser comes back to a page this app serves for a moment.
 @MainActor public final class SignIn {
-    public static let port: UInt16 = 4680
+    nonisolated public static let port: UInt16 = 4680
     nonisolated public static func callback(_ p: Platform) -> String { "http://127.0.0.1:\(port)/auth/\(p.id)/callback" }
     private static let stoppedText = "That sign-in was stopped or ran out of time. Start it again."
 

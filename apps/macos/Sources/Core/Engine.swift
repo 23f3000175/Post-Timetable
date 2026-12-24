@@ -294,8 +294,8 @@ public struct PostEdit: Sendable {
         for p in drop { try await takeBack(p, post[p]!); post[p] = nil; store.set(post.id) { $0[p] = nil }; store.save() }
         if !drop.isEmpty { if let now = db.post(post.id) { post = now }; try free(post); next = build() }
 
-        let before = post
-        rearm(&next, moved: before.time != next.time) { p in swapped || (before[p] != nil && before.text(for: p) != next.text(for: p)) }
+        let before = post, after = next
+        rearm(&next, moved: before.time != next.time) { p in swapped || (before[p] != nil && before.text(for: p) != after.text(for: p)) }
         return next
     }
 

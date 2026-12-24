@@ -77,7 +77,7 @@ private final class Sender: NSObject, URLSessionDataDelegate, @unchecked Sendabl
     enum Outcome { case answer(HTTPURLResponse, Data), broken(sent: Bool), file(String) }
     private let guarded = NSLock()
     private var states: [Int: State] = [:]
-    private final class State { let body: Body; let done: (Outcome) -> Void; var handed = false, sent = true, data = Data(), fileProblem: String?; init(_ b: Body, _ d: @escaping (Outcome) -> Void) { body = b; done = d } }
+    private final class State: @unchecked Sendable { let body: Body; let done: (Outcome) -> Void; var handed = false, sent = true, data = Data(), fileProblem: String?; init(_ b: Body, _ d: @escaping (Outcome) -> Void) { body = b; done = d } }
     private func state(_ t: URLSessionTask) -> State? { guarded.withLock { states[t.taskIdentifier] } }
 
     func run(_ session: URLSession, _ request: URLRequest, _ body: Body?) async -> Outcome {
