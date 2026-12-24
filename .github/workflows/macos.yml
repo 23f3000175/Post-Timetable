@@ -7,6 +7,10 @@ on:
     paths: [apps/macos/**, shared/tests/**, .github/workflows/macos.yml]
   workflow_dispatch:
 
+concurrency:
+  group: macos-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
@@ -26,6 +30,10 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
+      - name: Build for testing
+        run: TESTING=1 apps/macos/build.sh
+      - name: Walk through the app
+        run: apps/macos/tests/walk.sh
       - name: Build the app and disk image
         run: apps/macos/build.sh
       - uses: actions/upload-artifact@v7

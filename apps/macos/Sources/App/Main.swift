@@ -26,7 +26,7 @@ import SwiftUI
     private var problem: String?
 
     override init() {
-        let given = arguments.firstIndex(of: "--data").flatMap { $0 + 1 < arguments.count ? arguments[$0 + 1] : nil }
+        let given = CommandLine.arguments.drop { $0 != "--data" }.dropFirst().first
         let folder = given.map { URL(filePath: $0) } ?? URL.applicationSupportDirectory.appending(path: "PostTimetable")
         #if TESTING
         Tour.useStandIns()
